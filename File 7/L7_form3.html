@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <title>แบบฟอร์มลงทะเบียน - Thanakrit Tipawat</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;500&display=swap" rel="stylesheet">
+    
+    <style>
+        body, html {
+            margin: 0;
+            padding: 0;
+            height: 100%;
+            font-family: 'Kanit', sans-serif;
+            overflow: hidden;
+        }
+
+        /* 1. วิดีโอพื้นหลัง */
+        .video-background {
+            position: fixed;
+            right: 0;
+            bottom: 0;
+            min-width: 100%;
+            min-height: 100%;
+            z-index: -1;
+            object-fit: cover;
+            filter: brightness(0.7);
+        }
+
+        /* 2. แถบชื่อด้านบน (Navigation Bar) ตามรูปที่ 3 */
+        .nav-overlay {
+            position: absolute;
+            top: 0;
+            width: 100%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 50px;
+            background: rgba(0, 0, 0, 0.3); /* แถบดำโปร่งแสงจางๆ */
+            z-index: 100;
+        }
+        .brand-name {
+            color: white;
+            font-size: 1.5rem;
+            font-weight: 500;
+        }
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            margin-left: 20px;
+            font-size: 0.9rem;
+        }
+
+        /* 3. จัดตำแหน่งคอนเทนเนอร์ฟอร์ม */
+        .main-container {
+            position: relative;
+            width: 100%;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 1;
+        }
+
+        /* 4. ฟอร์มโปร่งใส (Glassmorphism) ตามรูปที่ 6 และ 7 */
+        .form-card {
+            width: 100%;
+            max-width: 500px;
+            /* ทำให้พื้นหลังโปร่งใสและเบลอ */
+            background: rgba(255, 255, 255, 0.2); 
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
+            
+            border-radius: 20px;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            box-shadow: 0 15px 35px rgba(0,0,0,0.2);
+            overflow: hidden;
+        }
+
+        .form-header {
+            background-color: rgba(76, 0, 255, 0.7); /* หัวข้อสีน้ำเงินโปร่งแสง */
+            color: white;
+            padding: 15px;
+            text-align: center;
+        }
+
+        .card-body {
+            padding: 30px !important;
+            color: white; /* เปลี่ยนตัวหนังสือเป็นสีขาวเพื่อให้ชัดบนพื้นหลังโปร่งใส */
+        }
+
+        .form-label {
+            font-weight: 400;
+            color: #ffffff;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.5);
+        }
+
+        .form-control, .form-select {
+            background: rgba(255, 255, 255, 0.8);
+            border: none;
+            border-radius: 8px;
+        }
+
+        /* 5. ปุ่มควบคุมวิดีโอ */
+        .vdo-controls {
+            position: absolute;
+            bottom: 30px; /* ย้ายมาไว้ด้านล่างเพื่อให้ไม่ทับชื่อ */
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 10;
+            display: flex;
+            gap: 10px;
+        }
+        .btn-vdo {
+            background: rgba(255, 255, 255, 0.2);
+            border: 1px solid rgba(255, 255, 255, 0.4);
+            color: white;
+            backdrop-filter: blur(5px);
+            padding: 5px 25px;
+            border-radius: 20px;
+            transition: 0.3s;
+        }
+        .btn-vdo:hover {
+            background: rgba(255, 255, 255, 0.4);
+        }
+    </style>
+</head>
+<body>
+
+    <div class="nav-overlay">
+        <div class="brand-name">68082011 Thanakrit Tipawat</div>
+        <div class="nav-links d-none d-md-block">
+            <a href="#">หน้าแรก</a>
+            <a href="#">ข้อมูลบริษัท</a>
+            <a href="#">บริการ</a>
+            <a href="#">เกี่ยวกับเรา</a>
+        </div>
+    </div>
+
+    <video autoplay muted loop class="video-background">
+        <source src="VDO/204006-923133925_small.mp4" type="video/mp4">
+    </video>
+
+    <div class="vdo-controls">
+        <button class="btn btn-vdo btn-sm" onclick="document.querySelector('video').play()">Play</button>
+        <button class="btn btn-vdo btn-sm" onclick="document.querySelector('video').pause()">Pause</button>
+    </div>
+
+    <div class="main-container">
+        <div class="card form-card">
+            <div class="form-header">
+                <h4 class="mb-0">แบบฟอร์มลงทะเบียน</h4>
+            </div>
+            
+            <div class="card-body">
+                <form action="#" method="post">
+                    <div class="mb-3">
+                        <label class="form-label">ชื่อ-นามสกุล:</label>
+                        <input type="text" class="form-control" placeholder="กรุณากรอกชื่อ-นามสกุล" required>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">อีเมล:</label>
+                        <input type="email" class="form-control" placeholder="example@domain.com" required>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">รหัสผ่าน:</label>
+                        <input type="password" class="form-control" required>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label d-block">เพศ:</label>
+                        <div class="form-check form-check-inline">
+                            <input class="form-check-input" type="radio" name="gender" id="male" checked>
+                            <label class="form-check-label" for="male">ชาย</label>
+                        </div>
+                        <div class="form-check form-check-inline">
+                            <input class="form-check-input" type="radio" name="gender" id="female">
+                            <label class="form-check-label" for="female">หญิง</label>
+                        </div>
+                    </div>
+
+                    <div class="mb-4">
+                        <label class="form-label">ตำแหน่ง:</label>
+                        <select class="form-select" required>
+                            <option value="" selected disabled>Please select a position</option>
+                            <option value="Manager">Manager</option>
+                            <option value="Developer">Developer</option>
+                            <option value="Designer">Designer</option>
+                            <option value="Marketing">Marketing</option>
+                        </select>
+                    </div>
+
+                    <div class="row g-2">
+                        <div class="col-6">
+                            <button type="submit" class="btn btn-success w-100">ลงทะเบียน</button>
+                        </div>
+                        <div class="col-6">
+                            <button type="reset" class="btn btn-danger w-100">ล้างข้อมูล</button>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
